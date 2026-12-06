@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stree Collection — Kanpur (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cc8cd607978e706===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#C59B38',
+        'gold-light': '#F5E6C4',
+        'whatsapp': '#075E54',
+        'on-whatsapp': '#FFFFFF',
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#5B021A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A1C2E',
+        'light-on-primary-container': '#FFDADB',
+        'light-secondary': '#795900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDCE66',
+        'light-on-secondary-container': '#3F2E00',
+        'light-tertiary': '#003121',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#FEF9F2',
+        'light-on-background': '#1D1C18',
+        'light-surface': '#FEF9F2',
+        'light-surface-dim': '#DED9D3',
+        'light-surface-bright': '#FEF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3EC',
+        'light-surface-container': '#F2EDE6',
+        'light-surface-container-high': '#ECE7E1',
+        'light-surface-container-highest': '#E6E2DB',
+        'light-on-surface': '#1D1C18',
+        'light-surface-variant': '#F9DCDD',
+        'light-on-surface-variant': '#564243',
+        'light-outline': '#897173',
+        'light-outline-variant': '#DCC0C1',
+        'dark-primary': '#FFB2B8',
+        'dark-on-primary': '#64091F',
+        'dark-primary-container': '#7A1C2E',
+        'dark-on-primary-container': '#FFDADB',
+        'dark-secondary': '#EEC059',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#8E6A00',
+        'dark-on-secondary-container': '#FFF3E0',
+        'dark-tertiary': '#95D4B6',
+        'dark-on-tertiary': '#003827',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DB',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3B3934',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1D1C18',
+        'dark-surface-container': '#21201B',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363530',
+        'dark-on-surface': '#E6E2DB',
+        'dark-surface-variant': '#564243',
+        'dark-on-surface-variant': '#DCC0C1',
+        'dark-outline': '#A48B8C',
+        'dark-outline-variant': '#564243',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'image-zoom': '300ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..600&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Strip -->
+    <div class="bg-light-primary text-light-on-primary border-b border-gold py-1.5 px-gutter-md text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm tracking-wide">
+        Arya Nagar &amp; Gumti No. 5, Kanpur • COD Available
+      </p>
+    </div>
+
+    <!-- Mobile Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-gold">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Open menu" class="w-9 h-9 rounded-sm border border-gold flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="#home" class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary leading-none">
+              Stree Collection
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider">
+              Kanpur
+            </span>
+          </a>
+        </div>
+
+        <a href="https://wa.me/919839054321?text=Namaste%20Stree%20Collection%20Kanpur!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-whatsapp text-on-whatsapp border border-gold rounded-sm px-3 py-2 font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm">Shop on WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Collapsible Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden border-t border-gold bg-light-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#home" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary py-1">Home</a>
+        <a href="#categories" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface py-1">Sarees</a>
+        <a href="#categories" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface py-1">Suits</a>
+        <a href="#categories" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface py-1">Kurtis</a>
+        <a href="#categories" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface py-1">Lehengas</a>
+        <a href="#contact" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface py-1">Contact</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Mobile Hero Section with Double Gold Border -->
+      <section id="home" class="px-gutter-md pt-gutter-md pb-section-mobile">
+        <div class="p-1 border-2 border-gold rounded bg-light-surface-container-low">
+          <div class="border border-gold rounded-sm overflow-hidden bg-light-primary">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCd24P13yjcPdUy51YFSTg6ycldqL0Ge9hYgB-QK4lbZGrAPNbtCp5t_qSkk2TtY7TpqBvFCTB6yjdFBjPWVFN1m7WQwbpVs9mD4F6aLyMHZCVDwiBqPEfO62rWE_LlAJES7mcGVybrh5PghYomPJ4zIer5t5SLOyG41yHbrxc8FVc2Y9Gm330gY92rysWgNdbRYPaqjmeS_K0e6e8JhhHpcrT3DIdIV5ra7AGdWfjtHj-ZXEucv1NNStKrWQ" alt="Indian woman in royal maroon Banarasi silk saree" class="w-full h-full object-cover object-top" data-stitch-original-src="4f1178430e1df0e2===../../images/hero_saree_banner.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/30 to-transparent"></div>
+            </div>
+            <div class="px-gutter-md pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-1.5 self-start border border-gold bg-light-primary-container px-2.5 py-1 rounded-sm">
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary uppercase tracking-wider">
+                  Arya Nagar Boutique
+                </span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary text-balance">
+                Kanpur Ki Har Stree Ke Liye, Kuch Khaas
+              </h1>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container text-pretty">
+                Premium Sarees, Suits &amp; Kurtis - Direct From Kanpur
+              </p>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+                <a href="#bestsellers" class="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-primary border border-gold rounded-sm px-3 py-2.5 font-label text-label-md text-center">
+                  <span data-design-text-token="label-md">Shop Collection</span>
+                </a>
+                <a href="#categories" class="inline-flex items-center justify-center bg-light-primary-container text-light-on-primary border border-gold rounded-sm px-3 py-2.5 font-label text-label-md text-center">
+                  <span data-design-text-token="label-md">View New Arrivals</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section (2x2 Grid on Mobile) -->
+      <section id="categories" class="px-gutter-md pb-section-mobile">
+        <div class="flex flex-col items-center text-center gap-gutter-xs mb-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-widest">
+            Curated Boutique Edits
+          </span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary">
+            Explore Collections
+          </h2>
+          <div class="w-16 h-0.5 bg-gold mt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="#bestsellers" class="bg-light-surface-container-lowest border border-gold rounded overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDmMMDhJmqP_5kSVP7GhIld3-OyLVoyy0b9af8Ju6J4AsOEJEgsmG044LRrL9Agqlbcklsn2OcgHO9tdaE89giE8A2q5uI2lLtsxycGV1bntmcI5KErAu8kPdH8ndMY5paf2eUzd9sdRbjtoNwe9cmq8PJ8N_V1fsAabWVVjAL7k0G36H-svNMZVXZFgOpLifW-cc8qMYJtBcq5MsB8PYkdapz98AC9172vzQAjBdpvBAx2X0" alt="Sarees" class="w-full h-full object-cover" data-stitch-original-src="b2e7e0fc0a7536e2===../../images/cat_sarees.jpg">
+            </div>
+            <div class="p-3 text-center border-t border-gold">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Sarees</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums mt-0.5">Starting at ₹999</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="bg-light-surface-container-lowest border border-gold rounded overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC76S4KpCUEpK3EZaRkITrswJo_rI9A-2A83DSsR6gBprBPhPpmQDBWC5sKr_A8nQ_ovz2YzeX1srzjII3kHsTES6GZTigrW_dg3Sh6s5Xc8oHgXSXrI9ARiRbQaRyawPfHso3yFzM_dXddiI7Vi7EuNQb29HuO_0yPz0IY1k_fAxine_OPa7Aupe6Nh-YsJGVrG7o-WKVk-Z0FuIC7CL8Crt1rVE6EQg1LmZnUOS4V_h_hVQ" alt="Suits &amp; Salwar" class="w-full h-full object-cover" data-stitch-original-src="73b7ce71f2e77270===../../images/cat_suits.jpg">
+            </div>
+            <div class="p-3 text-center border-t border-gold">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Suits &amp; Salwar</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums mt-0.5">Starting at ₹999</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="bg-light-surface-container-lowest border border-gold rounded overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdjDMamvNMkFFPm_UNRIm4C-fr-sLJ65qT_r_yKiLjsoq9w56R7H92ECD5s_4CAw_GuxNXpK6wDBrFyo9YU9jQAoH3QPf_0ltnDpmv7QzJjmpEPfHxG1dSh1jdjKm1YOFFUgSBa1cqhBmIQhoY0gxna8SAwyRL4_atJpJO08dt0XTSwIkvoZDPPgsDQMmxmNz4fiuuU-WOdJLdXSeXgYkeqS27rZn8U6luwPyRdAvBNfT7o9U" alt="Kurtis" class="w-full h-full object-cover" data-stitch-original-src="97882ec181829256===../../images/cat_kurtis.jpg">
+            </div>
+            <div class="p-3 text-center border-t border-gold">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Kurtis</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums mt-0.5">Starting at ₹999</p>
+            </div>
+          </a>
+
+          <a href="#bestsellers" class="bg-light-surface-container-lowest border border-gold rounded overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgPRB9R3HhUazeu4lijw1tQKniCyUu5IXx1bWGCvttIPcLT_RRanzNcNSN_kra9ihx3xxoxGSslv6Dgbz59vioJpuKhLN93DaRMxMAugEM9cq4z_wrFbwan-asgIA-c03-FxVfRRu5rkSjnyuPHvTZsKaqYfyha_lLY42CYA_JE8bbKoXZzLoi11Ibarri1IC8kBDWCv1CI_CeGb0PLEuFX49l16nLwVqloPw2sLV0nGR03vieWQ" alt="Lehengas" class="w-full h-full object-cover" data-stitch-original-src="704da5f121cf8236===../../images/cat_lehengas.jpg">
+            </div>
+            <div class="p-3 text-center border-t border-gold">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Lehengas</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums mt-0.5">Starting at ₹999</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Best Sellers Section (8 Myntra-Style Cards in 2-Column Mobile Grid) -->
+      <section id="bestsellers" class="bg-light-surface-container-low border-y border-gold py-section-mobile px-gutter-md">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-widest">
+            Most Loved in Kanpur
+          </span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary">
+            Boutique Best Sellers
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Product 1 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD27WkvN6cmLfNh20CosH3k7i6obbWpQOHA1cQZbJgd0hEdrZzGkA2rE-sz6NStlpoIzka0Cb8w5g30tO9Qp3kT2vdJ26UmVZS60MEPdxI9idqvnSBdSafZP5CIL_xZrx6zZQcrqgLHbb9s3WDsLOSTBRfx43kS0PWkXcaCIGElEjis6pFm_5woxK4IE6FB883pXL9KdCX00XwBz_v2bFBMr7Aq67QX6z6ojDzEjztLIRYDdADBnGIl6h8z416i" alt="Banarasi Silk Saree" class="w-full h-full object-cover" data-stitch-original-src="fc178a24fb70e3a1===../../images/prod_banarasi_saree.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.9</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Banarasi Silk Saree</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹2,499</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹4,999</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(50% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Banarasi Silk Saree&#39;, &#39;₹2,499&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4b1wthDbPy_iO_KKl8ttXQir-3nkz4-zVgp93tNlI6NtKuoIWhfvw22Zqndtdo9OelIYH03GouljwE4uLz81SvrXkmyviDOU9nCGuLKwPgNxJFG7Ij1GaypUo0w-qG_0lldTgcTf70DtpfbT9-4Jih3-IXOlr_cJ7fygOPWKHjQN7liU7kHohAco2Hyk9s2QSqgeoJiclTKG1mfWJPXRwMse7GEwLB16oUGnthdgIQpwhZUH7PJbQj7gXCA" alt="Chanderi Tissue Suit Set" class="w-full h-full object-cover" data-stitch-original-src="27b08dca4d7fa31e===../../images/prod_chanderi_suit.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.7</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Chanderi Tissue Suit Set</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹1,899</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹3,499</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(46% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Chanderi Tissue Suit Set&#39;, &#39;₹1,899&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF7NwbidcMbm3A376q5IIpCBS0TX3pwi5pHy6G0GQXUBVS8HxU8CP6wPJM6Tfb35sfTpo2izV38fTebthbHy0-SEqkrbTN0IIrpxQruAg-E4Oap2Kq973phkFO-7OOfkRZ6rRtKsR-6a5Ts6vVyDIQAjqay76jIKpsxvTicLoaliUtvbqCFXvCM4ky1ib1WXUpFJPdqd6X3ReizwPmZpaQRlLv6X9cO-W2MJrfSzvSmGClDS_IxwQnn_ZhTcA" alt="Lucknowi Chikankari Kurti" class="w-full h-full object-cover" data-stitch-original-src="3d0b4d08d0f29599===../../images/prod_lucknowi_kurti.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.8</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Lucknowi Chikankari Kurti</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹1,199</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹2,199</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(45% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Lucknowi Chikankari Kurti&#39;, &#39;₹1,199&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWUmx3kMe9oa9ws6IAOR0U2isaS_x7RcmkKRLNpU7u99c7auNJAR2kDNBsB2Tbcnwxn17YFh1eitNHxCBRXOUNpDokdHhKuPgcutCjaSQO-p9Oh_3ZTI52gBMSZc7hzy3kGIKLrPg-UB_IUptaKjdEtThr3VDrh-hO8Wbd_7mK1HicB0LDSLPnHEU9felXhYWDOE4vTtS67Cg7DUpBoyqjqeRKGkJ89ibBlRnv8qM8LVVuDnk9aAhfbRoEIfvQ" alt="Zardozi Bridal Lehenga" class="w-full h-full object-cover" data-stitch-original-src="9d84f1df96bfa5ab===../../images/prod_bridal_lehenga.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">5.0</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Zardozi Bridal Lehenga</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹6,999</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹12,999</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(46% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Zardozi Bridal Lehenga&#39;, &#39;₹6,999&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0dc8kmST8cWh0hGGdvcSJ6XpNFr_BNlWs49mJzhBE0yMAzTLOWMKK478jGf55L0hV1lLZ-pfiV-ha7gthYoYHdGBWCta1GjJZwpd1F3g9u-dMolzXIBvFRnKpujfVoqkKOwTC2Zr3PFUzXgrlvwozy06KyISYa2bdjkJocnyKkqyA2gLJfghSvu5BQXlvgKZxUIIq3IoEf9H-CKEc8xmtOMFXhsWFJRGrcbpqz7tgzuk1jDFXJXgyrh9yew" alt="Floral Organza Silk Saree" class="w-full h-full object-cover" data-stitch-original-src="8ec329b08bbefc30===../../images/prod_organza_saree.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.6</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Floral Organza Silk Saree</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹2,199</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹3,999</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(45% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Floral Organza Silk Saree&#39;, &#39;₹2,199&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNZtHIWG-MmnhXBgZfEqGq_d8lsPUiTj6g7zJs19FmJhF29OR-MDOhpyfjznmn6a2Coy8MJxx3zK_BZdJjEq_w6CzRZEvxbNoFuWJCGUHoZEAYRfdZM5YOqqlf1WTp3dOLBBhVTCbn_WG_jHHJAqTeIx8g_vqlYxc0Rhy4eSJzmosOgXLURejeJqnO6fA6Z-4pG0gtiqYd3-MwVrpzTfFPZtmXjamI_R8XmX8yN2m1gBcb7KOMGEPDEjA" alt="Royal Velvet Party Suit" class="w-full h-full object-cover" data-stitch-original-src="d89f0aa8ce3f61c4===../../images/prod_velvet_suit.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.8</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Royal Velvet Party Suit</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹2,799</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹4,999</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(44% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Royal Velvet Party Suit&#39;, &#39;₹2,799&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 7 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnVcChioI7ZmmCuUVMX2idGHrc_UhKolAMvdusGcVuk17qBVV9Q5B_TkDOa1ixYbXgIp_lgfnC4MMptTukhHdXhLWj0nZRU62f5hRZx7kES41N_O5dkiZ6JnXmLnFVVOQ3pB8M2QIX6F7Z1sAvDtTK_8r2fSxF0V7AFRhlNgVwBHFqc6rWvzjx5K2NDTygWsMIinpD-IzyZRT3Cj_XQjmWHGWr0sknX893cwuulgzyV8uhc5evkA049_9GAe6d" alt="Festive Anarkali Kurti" class="w-full h-full object-cover" data-stitch-original-src="11fe7ac194c3b453===../../images/prod_anarkali_kurti.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.7</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Festive Anarkali Kurti</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹1,499</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹2,799</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(46% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Festive Anarkali Kurti&#39;, &#39;₹1,499&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 8 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[3/4] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrVcHaYFTDOIuGAZdwokaaZhgofTAfY63H75dx-tUdVwUmNxWadlByCJ4mI2qeRxP4v4LR1myqOdXtt5O57uyqWBJ0VtYfbBnFY_aH6LUWNe9yeNuPMJOGbzKed5ZLl0MWHoEnpJv0aBj7Yo94MgXkv4ssKSEO9UWAFQd6O8QaNApo7EfCEijnMd-xx-_cvrkbZxqKXit3778fowJx-z6vB-QfX9Fw8UtyGmhvLpskoh5YbWllO7PNdzQGRCr_vjkN" alt="Kanjeevaram Gold Zari Saree" class="w-full h-full object-cover" data-stitch-original-src="03cb96ccc62fbe61===../../images/prod_kanjeevaram_saree.jpg">
+              <div class="absolute bottom-1.5 left-1.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-1.5 py-0.5 inline-flex items-center gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">4.9</span>
+                <span class="material-symbols-outlined text-gold text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Kanjeevaram Gold Zari Saree</h3>
+              <div class="flex items-baseline flex-wrap gap-1 tabular-nums">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">₹3,499</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through">₹6,499</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">(46% OFF)</span>
+            </div>
+            <footer class="px-2.5 pb-2.5">
+              <button type="button" onclick="orderOnWhatsApp(&#39;Kanjeevaram Gold Zari Saree&#39;, &#39;₹3,499&#39;)" class="w-full inline-flex items-center justify-center gap-1 bg-whatsapp text-on-whatsapp rounded-sm px-2 py-2 font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Add to WhatsApp Order</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why Us Section -->
+      <section class="bg-light-primary text-light-on-primary py-section-mobile px-gutter-md border-b border-gold">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="border border-gold rounded p-gutter-md bg-light-primary-container/60 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-gold text-headline-md shrink-0" aria-hidden="true">verified</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">Kanpur Me Trusted Since 2015</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Flagship boutique near Gumti No. 5.</p>
+            </div>
+          </div>
+
+          <div class="border border-gold rounded p-gutter-md bg-light-primary-container/60 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-gold text-headline-md shrink-0" aria-hidden="true">local_shipping</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">COD Available in Kanpur</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Pay comfortably at your doorstep.</p>
+            </div>
+          </div>
+
+          <div class="border border-gold rounded p-gutter-md bg-light-primary-container/60 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-gold text-headline-md shrink-0" aria-hidden="true">autorenew</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">Easy Exchange in 7 Days</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Hassle-free size or colour exchange.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="px-gutter-md py-section-mobile">
+        <div class="flex flex-col items-center text-center gap-gutter-xs mb-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-widest">
+            Patrons Speak
+          </span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary">
+            Loved Across Kanpur
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-gold rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Priya Gupta</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Swaroop Nagar</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              &#34;Bought my sister&#39;s wedding Banarasi saree here. The zari finish and draping are unmatched in Kanpur.&#34;
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-gold rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Neha Verma</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Arya Nagar</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              &#34;Ordered two Chanderi suits over WhatsApp and got same-day COD in Arya Nagar. Looked even better in person.&#34;
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-gold rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Ananya Mishra</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kakadeo</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              &#34;My go-to boutique for festive kurtis. Their 7-day exchange policy made gifting effortless.&#34;
+            </p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer id="contact" class="bg-light-surface-container-high border-t-2 border-gold px-gutter-md pt-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+      <div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Stree Collection</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface mt-1">
+          Stree Collection, Near Gumti No.5, Kanpur, UP
+        </p>
+        <a href="tel:+919839054321" data-design-text-token="body-md" class="font-body text-body-md text-light-primary block mt-1 tabular-nums">
+          +91 98390 54321
+        </a>
+      </div>
+
+      <div class="flex flex-wrap gap-gutter-sm">
+        <a href="https://instagram.com/streecollectionkanpur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3 py-2 text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md">@streecollectionkanpur</span>
+        </a>
+        <a href="https://maps.google.com/?q=Gumti+No+5+Kanpur+Uttar+Pradesh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3 py-2 text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">map</span>
+          <span data-design-text-token="label-md">Google Map</span>
+        </a>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        © 2026 Stree Collection — Kanpur
+      </p>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Bottom Right) -->
+    <a href="https://wa.me/919839054321?text=Namaste%20Stree%20Collection%20Kanpur!" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-whatsapp text-on-whatsapp border-2 border-gold shadow-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="wa-toast" class="hidden fixed bottom-20 right-4 left-4 z-50 bg-light-primary text-light-on-primary border border-gold rounded px-gutter-md py-3 shadow-lg">
+      <p id="wa-toast-text" class="font-body text-body-sm"></p>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      var nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('hidden');
+    }
+
+    function orderOnWhatsApp(productName, price) {
+      var toast = document.getElementById('wa-toast');
+      var toastText = document.getElementById('wa-toast-text');
+      toastText.textContent = 'Opening WhatsApp order for ' + productName + ' (' + price + ')...';
+      toast.classList.remove('hidden');
+      setTimeout(function() {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Stree Collection — Kanpur",
+  "description": "Premium Sarees, Suits, Kurtis & Bridal Lehengas boutique in Govind Nagar, Kanpur with WhatsApp ordering and Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
