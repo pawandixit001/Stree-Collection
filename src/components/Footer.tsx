@@ -1,6 +1,15 @@
 import { useState } from 'react';
-import { Camera, Check, Copy, MapPin, Phone } from 'lucide-react';
-import { DISPLAY_PHONE, PLAIN_PHONE, TEL_NUMBER, WHATSAPP_NUMBER } from '../data/catalog';
+import { Camera, Check, Copy, MapPin, Phone, Youtube } from 'lucide-react';
+import {
+  DISPLAY_PHONE,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  PLAIN_PHONE,
+  TEL_NUMBER,
+  WHATSAPP_NUMBER,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
+} from '../data/catalog';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
@@ -94,13 +103,22 @@ export function Footer() {
               <span>WhatsApp Us</span>
             </a>
             <a
-              href="https://instagram.com/streecollectionkanpur"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[40px] inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3.5 py-2 text-light-primary font-label text-label-md hover:bg-gold-light/40 transition-colors whitespace-nowrap"
             >
               <Camera className="w-4 h-4" aria-hidden="true" />
-              <span>@streecollectionkanpur</span>
+              <span>{INSTAGRAM_HANDLE}</span>
+            </a>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3.5 py-2 text-light-primary font-label text-label-md hover:bg-gold-light/40 transition-colors whitespace-nowrap"
+            >
+              <Youtube className="w-4 h-4 text-error" aria-hidden="true" />
+              <span>YouTube ({YOUTUBE_HANDLE})</span>
             </a>
             <a
               href="https://maps.google.com/?q=Govind+Nagar+Kanpur+Uttar+Pradesh"

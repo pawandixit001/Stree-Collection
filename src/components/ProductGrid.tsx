@@ -1,6 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Search, Sparkles, Star } from 'lucide-react';
-import { CategoryId, ProductItem, PRODUCTS, WHATSAPP_NUMBER, formatINR } from '../data/catalog';
+import { Camera, Plus, Search, Sparkles, Star, Youtube } from 'lucide-react';
+import {
+  CategoryId,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  ProductItem,
+  PRODUCTS,
+  WHATSAPP_NUMBER,
+  YOUTUBE_HANDLE,
+  YOUTUBE_URL,
+  formatINR,
+} from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -15,6 +25,7 @@ interface ProductGridProps {
 
 const FILTER_TABS: { id: CategoryId; label: string }[] = [
   { id: 'all', label: 'All' },
+  { id: 'blouses', label: 'Readymade Blouses' },
   { id: 'sarees', label: 'Sarees' },
   { id: 'kurtis', label: 'Kurtis' },
   { id: 'suits', label: 'Suits' },
@@ -26,6 +37,11 @@ const COLLECTION_SECTIONS: {
   kicker: string;
   title: string;
 }[] = [
+  {
+    id: 'blouses',
+    kicker: 'Signature Store Specialty · Starting ₹649',
+    title: 'Designer Readymade Blouses',
+  },
   { id: 'sarees', kicker: '8 Curated Drapes', title: 'Sarees Collection' },
   { id: 'kurtis', kicker: '8 Everyday & Festive Styles', title: 'Kurtis Collection' },
   { id: 'suits', kicker: '8 Three-Piece Ensembles', title: 'Suits Collection' },
@@ -35,6 +51,7 @@ const COLLECTION_SECTIONS: {
 export function ProductGrid({
   activeCategory,
   onSelectCategory,
+  onAddToBag,
   onOpenQuickView,
 }: ProductGridProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -119,18 +136,26 @@ export function ProductGrid({
         </div>
       </div>
 
-      <footer className="px-2 sm:px-3 pb-2.5 sm:pb-3 pt-1">
+      <footer className="px-2 sm:px-3 pb-2.5 sm:pb-3 pt-1 flex flex-col gap-1.5">
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
             `Hello Stree Collection, I want to order ${product.name} (${formatINR(product.price)}).`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/70 rounded-sm px-2 sm:px-3 py-2 font-label text-[11px] sm:text-label-sm font-semibold text-center shadow-xs hover:shadow-sm active:scale-[0.99] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp-bright"
+          className="w-full min-h-[38px] inline-flex items-center justify-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/70 rounded-sm px-2 sm:px-3 py-1.5 font-label text-[11px] sm:text-label-sm font-semibold text-center shadow-xs hover:shadow-sm active:scale-[0.99] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp-bright"
         >
           <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-whatsapp-bright shrink-0" />
           <span className="whitespace-nowrap truncate">Order on WhatsApp</span>
         </a>
+        <button
+          type="button"
+          onClick={() => onAddToBag(product)}
+          className="w-full min-h-[34px] inline-flex items-center justify-center gap-1 bg-light-surface-container-low hover:bg-gold-light/40 text-light-primary border border-gold/70 rounded-sm px-2 py-1 font-label text-[11px] sm:text-label-sm font-semibold transition-colors cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span className="whitespace-nowrap truncate">Add to Order Form</span>
+        </button>
       </footer>
     </article>
   );
@@ -237,7 +262,7 @@ export function ProductGrid({
               if (sectionItems.length === 0) return null;
               return (
                 <div key={section.id} id={`collection-${section.id}`}>
-                  <div className="flex items-end justify-between gap-4 border-b border-gold/60 pb-3 mb-5">
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-gold/60 pb-3 mb-5">
                     <div>
                       <span className="font-label text-label-sm text-light-secondary uppercase tracking-widest">
                         {section.kicker}
@@ -246,13 +271,40 @@ export function ProductGrid({
                         {section.title}
                       </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onSelectCategory(section.id)}
-                      className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      View Only {section.title.replace(' Collection', '')}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {section.id === 'blouses' && (
+                        <>
+                          <a
+                            href={INSTAGRAM_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-2.5 py-1.5 font-label text-label-sm text-light-primary hover:bg-gold-light/40 transition-colors whitespace-nowrap"
+                          >
+                            <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{INSTAGRAM_HANDLE}</span>
+                          </a>
+                          <a
+                            href={YOUTUBE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-2.5 py-1.5 font-label text-label-sm text-light-primary hover:bg-gold-light/40 transition-colors whitespace-nowrap"
+                          >
+                            <Youtube className="w-3.5 h-3.5 text-error" aria-hidden="true" />
+                            <span>{YOUTUBE_HANDLE}</span>
+                          </a>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onSelectCategory(section.id)}
+                        className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        View Only{' '}
+                        {section.id === 'blouses'
+                          ? 'Blouses'
+                          : section.title.replace(' Collection', '')}
+                      </button>
+                    </div>
                   </div>
                   <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 items-stretch">
                     {sectionItems.map(renderProductCard)}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ShoppingBag, Trash2, X } from 'lucide-react';
+import { ShoppingBag, Trash2, X } from 'lucide-react';
 import {
   KANPUR_LOCALITIES,
   ProductItem,
@@ -37,7 +37,6 @@ export function WhatsAppBagDrawer({
   const [locality, setLocality] = useState(KANPUR_LOCALITIES[0]);
   const [addressLine, setAddressLine] = useState('');
   const [paymentMode, setPaymentMode] = useState<'COD' | 'UPI'>('COD');
-  const [orderSubmittedId, setOrderSubmittedId] = useState<string | null>(null);
   const [formError, setFormError] = useState('');
 
   useEffect(() => {
@@ -77,15 +76,19 @@ export function WhatsAppBagDrawer({
     return lines.join('\n');
   };
 
-  const handlePlaceOrder = () => {
-    if (items.length === 0) return;
-    if (!customerName.trim() || !customerPhone.trim()) {
-      setFormError('Please enter your name and mobile number for Kanpur COD verification.');
+  const isPhoneValid = customerPhone.replace(/\D/g, '').length >= 10;
+
+  const handleDirectSubmitClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (items.length === 0) {
+      e.preventDefault();
+      return;
+    }
+    if (!customerName.trim() || !isPhoneValid) {
+      e.preventDefault();
+      setFormError('Please enter your name and valid 10-digit mobile number for Kanpur COD verification.');
       return;
     }
     setFormError('');
-    const refId = `SC-${Math.floor(1000 + Math.random() * 9000)}`;
-    setOrderSubmittedId(refId);
   };
 
   return (
@@ -122,42 +125,7 @@ export function WhatsAppBagDrawer({
 
         {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-5">
-          {orderSubmittedId ? (
-            <div className="bg-light-surface-container-lowest border border-gold rounded p-5 text-center space-y-3">
-              <CheckCircle2 className="w-10 h-10 text-success mx-auto" aria-hidden="true" />
-              <h3 className="font-headline text-title-lg text-light-primary">
-                Order {orderSubmittedId} Prepared
-              </h3>
-              <p className="font-body text-body-md text-light-on-surface">
-                Your order summary is ready. Tap below to send it on WhatsApp and our Kanpur boutique team will confirm delivery timing for{' '}
-                <span className="font-semibold">{locality}</span> shortly.
-              </p>
-              <div className="pt-2 flex flex-col gap-2">
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    buildWhatsAppMessage()
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-4 py-2 font-label text-label-md shadow-xs transition-colors"
-                >
-                  <WhatsAppIcon className="w-4.5 h-4.5 text-whatsapp-bright shrink-0" />
-                  <span>Send Order on WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOrderSubmittedId(null);
-                    onClearBag();
-                    onClose();
-                  }}
-                  className="min-h-[40px] px-4 py-2 border border-gold rounded-sm font-label text-label-md text-light-primary bg-light-surface-container-lowest cursor-pointer"
-                >
-                  Done &amp; Clear Bag
-                </button>
-              </div>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="bg-light-surface-container-lowest border border-gold rounded p-8 text-center space-y-3 my-8">
               <ShoppingBag className="w-10 h-10 text-gold mx-auto" aria-hidden="true" />
               <h3 className="font-headline text-title-lg text-light-primary">
@@ -176,6 +144,18 @@ export function WhatsAppBagDrawer({
             </div>
           ) : (
             <>
+              <div className="flex items-center justify-between">
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  {items.reduce((sum, item) => sum + item.quantity, 0)} item(s) selected
+                </span>
+                <button
+                  type="button"
+                  onClick={onClearBag}
+                  className="font-label text-label-sm text-error hover:underline cursor-pointer"
+                >
+                  Clear Bag
+                </button>
+              </div>
               {/* Line Items */}
               <div className="space-y-3">
                 {items.map((item) => (
@@ -362,7 +342,7 @@ export function WhatsAppBagDrawer({
         </div>
 
         {/* Drawer Footer */}
-        {items.length > 0 && !orderSubmittedId && (
+        {items.length > 0 && (
           <div className="p-4 bg-light-surface-container-lowest border-t border-gold space-y-3">
             <div className="space-y-1 text-body-sm tabular-nums">
               <div className="flex justify-between text-light-on-surface-variant">
@@ -379,14 +359,18 @@ export function WhatsAppBagDrawer({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handlePlaceOrder}
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                buildWhatsAppMessage()
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleDirectSubmitClick}
               className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-4 py-2.5 font-label text-label-md shadow-xs transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="w-4.5 h-4.5 text-whatsapp-bright shrink-0" />
               <span>Send Order on WhatsApp ({formatINR(subtotal)})</span>
-            </button>
+            </a>
           </div>
         )}
       </div>

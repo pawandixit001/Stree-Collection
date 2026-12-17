@@ -5,6 +5,7 @@ import { ContactModal } from './components/ContactModal';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { OrderFormSection } from './components/OrderFormSection';
 import { ProductGrid } from './components/ProductGrid';
 import { ProductModal } from './components/ProductModal';
 import { QuickContactBar } from './components/QuickContactBar';
@@ -120,6 +121,13 @@ export default function App() {
           onSelectCategory={setActiveCategory}
           onAddToBag={handleAddToBag}
           onOpenQuickView={setQuickViewProduct}
+        />
+        <OrderFormSection
+          bagItems={bagItems}
+          onAddToBag={handleAddToBag}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveItem}
+          onClearBag={handleClearBag}
         />
         <WhyUsSection />
         <TestimonialsSection />

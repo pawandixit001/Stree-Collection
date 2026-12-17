@@ -79,13 +79,20 @@ export function Navbar({
           </div>
 
           {/* Center: Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-4 lg:gap-6">
             <a
               href="#home"
               className="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-gold"
             >
               Home
             </a>
+            <button
+              type="button"
+              onClick={() => handleNavCategory('blouses')}
+              className="font-label text-label-lg text-light-secondary font-semibold hover:text-light-primary transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-gold cursor-pointer"
+            >
+              Blouses
+            </button>
             <button
               type="button"
               onClick={() => handleNavCategory('sarees')}
@@ -114,6 +121,12 @@ export function Navbar({
             >
               Lehengas
             </button>
+            <a
+              href="#order-form"
+              className="font-label text-label-lg text-light-secondary font-semibold hover:text-light-primary transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-gold"
+            >
+              Order Form
+            </a>
             <button
               type="button"
               onClick={onOpenContact}
@@ -186,6 +199,13 @@ export function Navbar({
             </a>
             <button
               type="button"
+              onClick={() => handleNavCategory('blouses')}
+              className="text-left font-label text-label-lg text-light-secondary font-semibold py-2.5 border-b border-light-outline-variant/40 cursor-pointer"
+            >
+              Readymade Blouses (@Streecollection721)
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavCategory('sarees')}
               className="text-left font-label text-label-lg text-light-on-surface py-2.5 border-b border-light-outline-variant/40 cursor-pointer"
             >
@@ -212,6 +232,13 @@ export function Navbar({
             >
               Lehengas
             </button>
+            <a
+              href="#order-form"
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label text-label-lg text-light-secondary font-semibold py-2.5 border-b border-light-outline-variant/40"
+            >
+              Direct WhatsApp Order Form
+            </a>
             <button
               type="button"
               onClick={() => {

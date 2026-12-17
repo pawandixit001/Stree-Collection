@@ -7,12 +7,16 @@ import {
   MapPin,
   Phone,
   X,
+  Youtube,
 } from 'lucide-react';
 import {
   DISPLAY_PHONE,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
   PLAIN_PHONE,
   TEL_NUMBER,
   WHATSAPP_NUMBER,
+  YOUTUBE_URL,
 } from '../data/catalog';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -161,16 +165,27 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
             </a>
           </div>
 
-          <div className="flex items-center justify-between pt-1 border-t border-light-outline-variant/60 text-body-sm">
-            <a
-              href="https://instagram.com/streecollectionkanpur"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-sm"
-            >
-              <Camera className="w-4 h-4" aria-hidden="true" />
-              <span>@streecollectionkanpur</span>
-            </a>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-light-outline-variant/60 text-body-sm">
+            <div className="flex items-center gap-3">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-sm"
+              >
+                <Camera className="w-4 h-4" aria-hidden="true" />
+                <span>{INSTAGRAM_HANDLE}</span>
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-sm"
+              >
+                <Youtube className="w-4 h-4 text-error" aria-hidden="true" />
+                <span>YouTube</span>
+              </a>
+            </div>
             <a
               href="#contact"
               onClick={onClose}

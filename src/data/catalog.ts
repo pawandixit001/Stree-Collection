@@ -1,7 +1,13 @@
-export type CategoryId = 'all' | 'sarees' | 'kurtis' | 'suits' | 'lehengas';
+export type CategoryId =
+  | 'all'
+  | 'blouses'
+  | 'sarees'
+  | 'kurtis'
+  | 'suits'
+  | 'lehengas';
 
 export interface CategoryItem {
-  id: Exclude<CategoryId, 'all'>;
+  id: 'sarees' | 'kurtis' | 'suits' | 'lehengas';
   name: string;
   startingPrice: string;
   image: string;
@@ -42,6 +48,10 @@ export const WHATSAPP_NUMBER = '919315016134';
 export const TEL_NUMBER = '+919315016134';
 export const PLAIN_PHONE = '93150 16134';
 export const DISPLAY_PHONE = '+91 93150 16134';
+export const INSTAGRAM_HANDLE = '@streecollection721';
+export const INSTAGRAM_URL = 'https://www.instagram.com/streecollection721/';
+export const YOUTUBE_HANDLE = '@Streecollection721';
+export const YOUTUBE_URL = 'https://www.youtube.com/@Streecollection721';
 
 export const HERO_BANNER_IMAGE =
   '/src/assets/images/hero_indian_bride_saree_1796544623550.jpg';
@@ -82,6 +92,93 @@ export const CATEGORIES: CategoryItem[] = [
 ];
 
 export const PRODUCTS: ProductItem[] = [
+  // ==========================================
+  // 0A. READYMADE BLOUSES (@Streecollection721 Signature Collection - 4 Blouses)
+  // ==========================================
+  {
+    id: 'wine-floral-zari-blouse',
+    name: 'Wine Floral Zari Padded Blouse',
+    category: 'blouses',
+    categoryLabel: 'Readymade Blouses · @Streecollection721',
+    price: 750,
+    mrp: 1399,
+    discountPercent: 46,
+    rating: 4.9,
+    reviewCount: 248,
+    image: '/src/assets/images/wine_floral_blouse_1797520114451.jpg',
+    alt: 'Wine purple floral zari embroidered padded readymade saree blouse',
+    fabric: 'Padded Phantom Silk with Floral Zari Sweetheart Neckline',
+    occasion: 'Saree Pairing, Festive Parties & Weddings',
+    sizes: ['36 (Alterable to 40)', '38 (Alterable to 42)', '40 (Alterable to 44)'],
+    defaultSize: '38 (Alterable to 42)',
+    description:
+      'Signature @Streecollection721 sale favourite: deep wine padded readymade blouse featuring golden-coral floral zari embroidery along the sweetheart neckline and sleeves.',
+    care: 'Dry clean or gentle cold hand wash.',
+    isBestseller: true,
+  },
+  {
+    id: 'jacket-style-zari-blouse',
+    name: 'Jacket Style Zari Readymade Blouse',
+    category: 'blouses',
+    categoryLabel: 'Readymade Blouses · @Streecollection721',
+    price: 899,
+    mrp: 1699,
+    discountPercent: 47,
+    rating: 4.9,
+    reviewCount: 192,
+    image: '/src/assets/images/jacket_zari_blouse_1797520114941.jpg',
+    alt: 'Emerald green zari embroidered jacket-style readymade koti blouse',
+    fabric: 'Heavy Embroidered Silk with Front-Open Koti Jacket Cut',
+    occasion: 'Receptions, Sangeet & Winter Weddings',
+    sizes: ['36 (Alterable to 40)', '38 (Alterable to 42)', '40 (Alterable to 44)'],
+    defaultSize: '38 (Alterable to 42)',
+    description:
+      'Boutique-exclusive emerald green front-open koti jacket readymade blouse richly detailed with antique gold floral zari embroidery.',
+    care: 'Dry clean only.',
+    isBestseller: true,
+  },
+  {
+    id: 'navratri-kodi-mirror-blouse',
+    name: 'Navratri Kodi Mirror Blouse',
+    category: 'blouses',
+    categoryLabel: 'Readymade Blouses · @Streecollection721',
+    price: 699,
+    mrp: 1299,
+    discountPercent: 46,
+    rating: 4.8,
+    reviewCount: 174,
+    image: '/src/assets/images/navratri_kodi_blouse_1797520114257.jpg',
+    alt: 'Yellow Kutchi mirror-work padded readymade blouse with cowrie shell border',
+    fabric: 'Cotton-Silk with Original Kutchi Mirror Work & Cowrie Lace',
+    occasion: 'Navratri, Garba, Haldi & Festive Sarees',
+    sizes: ['34 (Alterable to 38)', '36 (Alterable to 40)', '38 (Alterable to 42)'],
+    defaultSize: '36 (Alterable to 40)',
+    description:
+      'Vibrant marigold-yellow Kutchi mirror-work padded readymade blouse trimmed with hand-stitched white cowrie shell (kodi) tassels.',
+    care: 'Gentle spot clean or dry clean.',
+    isBestseller: true,
+  },
+  {
+    id: 'crimson-zari-butti-blouse',
+    name: 'Crimson Zari Butti Padded Blouse',
+    category: 'blouses',
+    categoryLabel: 'Readymade Blouses · @Streecollection721',
+    price: 649,
+    mrp: 1199,
+    discountPercent: 46,
+    rating: 4.8,
+    reviewCount: 205,
+    image: '/src/assets/images/crimson_butti_blouse_1797520118661.jpg',
+    alt: 'Crimson red silk padded readymade blouse with gold zari butti and border sleeves',
+    fabric: 'Silk Blend with All-Over Gold Zari Butti & Sleeve Borders',
+    occasion: 'Karwa Chauth, Puja, Bridal & Everyday Saree Pairing',
+    sizes: ['36 (Alterable to 40)', '38 (Alterable to 42)', '40 (Alterable to 44)'],
+    defaultSize: '38 (Alterable to 42)',
+    description:
+      'Classic bridal crimson padded readymade blouse adorned with delicate gold zari butti motifs and ornate sleeve borders.',
+    care: 'Dry clean or gentle cold hand wash.',
+  },
+
   // ==========================================
   // 1. SAREES COLLECTION (8 Sarees)
   // ==========================================
@@ -470,14 +567,14 @@ export const PRODUCTS: ProductItem[] = [
     discountPercent: 46,
     rating: 4.9,
     reviewCount: 109,
-    image: '/src/assets/images/lavender_organza_suit_1796546610313.jpg',
-    alt: 'Organza Suit',
-    fabric: 'Sheer Silk Organza with Shantoon Lining & Zari Work',
+    image: '/src/assets/images/pakistani_organza_suit_1797519543779.jpg',
+    alt: 'Sage ivory embroidered Pakistani style Organza Suit',
+    fabric: 'Sheer Silk Organza with Crochet Lace & Scalloped Dupatta',
     occasion: 'Weddings, Mehendi & Festive Celebrations',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     defaultSize: 'L',
     description:
-      'Luminous maroon organza suit set finished with traditional dabka neckline embroidery and matching embroidered dupatta.',
+      'Luminous sage-ivory embroidered organza suit set finished with crochet lace sleeves and a scalloped organza dupatta.',
     care: 'Dry clean only.',
     isBestseller: true,
   },
@@ -491,14 +588,14 @@ export const PRODUCTS: ProductItem[] = [
     discountPercent: 45,
     rating: 4.7,
     reviewCount: 131,
-    image: '/src/assets/images/white_chikankari_kurti_1796546609982.jpg',
-    alt: 'Palazzo Suit',
-    fabric: 'Embroidered Cotton-Silk Kurta with Wide-Leg Palazzo',
+    image: '/src/assets/images/naira_cut_suit_set_1797519542286.jpg',
+    alt: 'Peacock teal embroidered readymade suit set with pants',
+    fabric: 'Embroidered Fox Georgette Kurta with Straight Pants & Dupatta',
     occasion: 'Family Get-Togethers & Festive Evenings',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     defaultSize: 'M',
     description:
-      'Breezy pastel rose kurti paired with matching embroidered wide-leg palazzos for all-day festive comfort.',
+      'Peacock teal embroidered Naira-inspired suit set paired with matching straight trousers and a zari-bordered dupatta.',
     care: 'Gentle cold hand wash.',
   },
   {
@@ -618,14 +715,14 @@ export const PRODUCTS: ProductItem[] = [
     discountPercent: 44,
     rating: 4.8,
     reviewCount: 72,
-    image: '/src/assets/images/sharara_suit_set_1796545075268.jpg',
+    image: '/src/assets/images/gota_patti_lehenga_1797519542799.jpg',
     alt: 'Gota Patti Sangeet Lehenga',
     fabric: 'Georgette & Silk Blend with Hand-Applied Gota Patti',
     occasion: 'Sangeet, Mehendi & Bridesmaid Celebrations',
     sizes: ['Semi-Stitched (Up to 44" Waist)', 'Custom Fit (Kanpur Store)'],
     defaultSize: 'Semi-Stitched (Up to 44" Waist)',
     description:
-      'Coral-peach flared festive lehenga enriched with shimmering antique gota work and a scalloped sheer net dupatta.',
+      'Marigold yellow and coral-pink flared festive lehenga enriched with shimmering antique gota work and a scalloped sheer net dupatta.',
     care: 'Dry clean only.',
   },
   {
@@ -638,7 +735,7 @@ export const PRODUCTS: ProductItem[] = [
     discountPercent: 44,
     rating: 4.8,
     reviewCount: 58,
-    image: '/src/assets/images/bandhani_silk_saree_1796545073826.jpg',
+    image: '/src/assets/images/bandhej_festive_lehenga_1797519543788.jpg',
     alt: 'Bandhej Festive Lehenga',
     fabric: 'Gajji Silk Blend with Traditional Bandhani & Zari Border',
     occasion: 'Haldi, Garba, Teej & Wedding Ceremonies',
