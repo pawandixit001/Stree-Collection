@@ -3,7 +3,9 @@
 @theme {
   --color-gold: #C59B38;
   --color-gold-light: #F5E6C4;
-  --color-whatsapp: #075E54;
+  --color-whatsapp: #0F7B6C;
+  --color-whatsapp-hover: #0B665A;
+  --color-whatsapp-bright: #25D366;
   --color-on-whatsapp: #FFFFFF;
   --color-success: #1B6B46;
   --color-on-success: #FFFFFF;
@@ -139,16 +141,10 @@
   }
 }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

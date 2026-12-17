@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
+import { Search, Sparkles, Star } from 'lucide-react';
 import { CategoryId, ProductItem, PRODUCTS, WHATSAPP_NUMBER, formatINR } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 
@@ -33,7 +35,6 @@ const COLLECTION_SECTIONS: {
 export function ProductGrid({
   activeCategory,
   onSelectCategory,
-  onAddToBag,
   onOpenQuickView,
 }: ProductGridProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -89,13 +90,7 @@ export function ProductGrid({
             <span className="font-label text-label-sm text-light-on-surface tabular-nums">
               {product.rating.toFixed(1)}
             </span>
-            <span
-              className="material-symbols-outlined text-gold text-body-sm"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              star
-            </span>
+            <Star className="w-3 h-3 text-gold fill-gold" aria-hidden="true" />
           </div>
         </button>
 
@@ -131,11 +126,9 @@ export function ProductGrid({
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full min-h-[40px] inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-whatsapp text-on-whatsapp rounded-sm px-1.5 sm:px-2.5 py-2 font-label text-[11px] sm:text-label-sm font-semibold text-center hover:opacity-95 active:scale-[0.99] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp"
+          className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/70 rounded-sm px-2 sm:px-3 py-2 font-label text-[11px] sm:text-label-sm font-semibold text-center shadow-xs hover:shadow-sm active:scale-[0.99] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp-bright"
         >
-          <span className="material-symbols-outlined text-[14px] sm:text-[15px] shrink-0" aria-hidden="true">
-            chat
-          </span>
+          <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-whatsapp-bright shrink-0" />
           <span className="whitespace-nowrap truncate">Order on WhatsApp</span>
         </a>
       </footer>
@@ -161,12 +154,10 @@ export function ProductGrid({
           {/* Search & Sort Controls */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <div className="relative">
-              <span
-                className="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              <Search
+                className="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
-              >
-                search
-              </span>
+              />
               <input
                 type="search"
                 value={searchQuery}
@@ -221,9 +212,7 @@ export function ProductGrid({
         {/* Empty State */}
         {filteredProducts.length === 0 ? (
           <div className="bg-light-surface-container-lowest border border-gold rounded p-8 text-center flex flex-col items-center gap-3">
-            <span className="material-symbols-outlined text-4xl text-gold" aria-hidden="true">
-              checkroom
-            </span>
+            <Sparkles className="w-9 h-9 text-gold" aria-hidden="true" />
             <h3 className="font-headline text-title-lg text-light-primary">
               No matching garments found
             </h3>

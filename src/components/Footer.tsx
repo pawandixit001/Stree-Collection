@@ -1,6 +1,21 @@
-import { PLAIN_PHONE, TEL_NUMBER, WHATSAPP_NUMBER } from '../data/catalog';
+import { useState } from 'react';
+import { Camera, Check, Copy, MapPin, Phone } from 'lucide-react';
+import { DISPLAY_PHONE, PLAIN_PHONE, TEL_NUMBER, WHATSAPP_NUMBER } from '../data/catalog';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(DISPLAY_PHONE);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
   return (
     <footer
       id="contact"
@@ -15,11 +30,30 @@ export function Footer() {
             <span className="font-semibold text-light-primary">Address:</span>{' '}
             Stree Collection, Govind Nagar, Kanpur, Uttar Pradesh
           </p>
-          <p className="font-body text-body-md text-light-on-surface tabular-nums">
-            <span className="font-semibold text-light-primary">Phone:</span>{' '}
-            <a href={`tel:${TEL_NUMBER}`} className="hover:underline">
-              {PLAIN_PHONE}
-            </a>
+          <p className="font-body text-body-md text-light-on-surface tabular-nums flex flex-wrap items-center gap-2">
+            <span>
+              <span className="font-semibold text-light-primary">Phone:</span>{' '}
+              <a href={`tel:${TEL_NUMBER}`} className="hover:underline font-semibold">
+                {DISPLAY_PHONE}
+              </a>
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyPhone}
+              className="inline-flex items-center gap-1 px-2 py-0.5 border border-gold rounded-sm bg-light-surface-container-lowest font-label text-[11px] text-light-primary hover:bg-gold-light/40 cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3 h-3 text-success" aria-hidden="true" />
+                  <span className="text-success">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3" aria-hidden="true" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
           </p>
           <p className="font-body text-body-md text-light-on-surface tabular-nums">
             <span className="font-semibold text-light-primary">WhatsApp:</span>{' '}
@@ -45,9 +79,7 @@ export function Footer() {
               href={`tel:${TEL_NUMBER}`}
               className="min-h-[40px] inline-flex items-center gap-1.5 bg-light-primary text-light-on-primary border border-gold rounded-sm px-3.5 py-2 font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                call
-              </span>
+              <Phone className="w-4 h-4" aria-hidden="true" />
               <span>Call Now</span>
             </a>
             <a
@@ -56,11 +88,9 @@ export function Footer() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] inline-flex items-center gap-1.5 bg-whatsapp text-on-whatsapp border border-gold rounded-sm px-3.5 py-2 font-label text-label-md hover:opacity-95 transition-opacity whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-3.5 py-2 font-label text-label-md shadow-xs transition-colors whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                chat
-              </span>
+              <WhatsAppIcon className="w-4 h-4 text-whatsapp-bright shrink-0" />
               <span>WhatsApp Us</span>
             </a>
             <a
@@ -69,9 +99,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="min-h-[40px] inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3.5 py-2 text-light-primary font-label text-label-md hover:bg-gold-light/40 transition-colors whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                photo_camera
-              </span>
+              <Camera className="w-4 h-4" aria-hidden="true" />
               <span>@streecollectionkanpur</span>
             </a>
             <a
@@ -80,9 +108,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="min-h-[40px] inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-gold rounded-sm px-3.5 py-2 text-light-primary font-label text-label-md hover:bg-gold-light/40 transition-colors whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                map
-              </span>
+              <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>Google Map</span>
             </a>
           </div>

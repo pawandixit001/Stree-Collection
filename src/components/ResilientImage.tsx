@@ -4,9 +4,15 @@ interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 }
 
-export function ResilientImage({ src, alt, className = '' }: ResilientImageProps) {
+export function ResilientImage({
+  src,
+  alt,
+  className = '',
+  priority = false,
+}: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -34,7 +40,9 @@ export function ResilientImage({ src, alt, className = '' }: ResilientImageProps
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
-      loading="eager"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority ? 'high' : 'auto'}
     />
   );
 }

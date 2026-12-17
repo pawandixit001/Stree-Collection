@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CheckCircle2, ShoppingBag, Trash2, X } from 'lucide-react';
 import {
   KANPUR_LOCALITIES,
   ProductItem,
@@ -6,6 +7,7 @@ import {
   formatINR,
 } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export interface BagLineItem {
   product: ProductItem;
@@ -114,9 +116,7 @@ export function WhatsAppBagDrawer({
             aria-label="Close order bag"
             className="min-w-[40px] min-h-[40px] rounded-sm border border-gold flex items-center justify-center text-light-on-primary hover:bg-light-primary-container cursor-pointer"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -124,12 +124,7 @@ export function WhatsAppBagDrawer({
         <div className="flex-1 overflow-y-auto p-4 space-y-5">
           {orderSubmittedId ? (
             <div className="bg-light-surface-container-lowest border border-gold rounded p-5 text-center space-y-3">
-              <span
-                className="material-symbols-outlined text-4xl text-success"
-                aria-hidden="true"
-              >
-                check_circle
-              </span>
+              <CheckCircle2 className="w-10 h-10 text-success mx-auto" aria-hidden="true" />
               <h3 className="font-headline text-title-lg text-light-primary">
                 Order {orderSubmittedId} Prepared
               </h3>
@@ -144,11 +139,9 @@ export function WhatsAppBagDrawer({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 bg-whatsapp text-on-whatsapp rounded-sm px-4 py-2 font-label text-label-md"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-4 py-2 font-label text-label-md shadow-xs transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    chat
-                  </span>
+                  <WhatsAppIcon className="w-4.5 h-4.5 text-whatsapp-bright shrink-0" />
                   <span>Send Order on WhatsApp</span>
                 </a>
                 <button
@@ -166,17 +159,12 @@ export function WhatsAppBagDrawer({
             </div>
           ) : items.length === 0 ? (
             <div className="bg-light-surface-container-lowest border border-gold rounded p-8 text-center space-y-3 my-8">
-              <span
-                className="material-symbols-outlined text-4xl text-gold"
-                aria-hidden="true"
-              >
-                shopping_bag
-              </span>
+              <ShoppingBag className="w-10 h-10 text-gold mx-auto" aria-hidden="true" />
               <h3 className="font-headline text-title-lg text-light-primary">
                 Your Order Bag is Empty
               </h3>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Explore our Banarasi sarees, Chanderi suits, and Lucknowi kurtis and tap &ldquo;Add to WhatsApp Order&rdquo;.
+                Explore our Banarasi sarees, Chanderi suits, and Lucknowi kurtis and tap &ldquo;Add to Order Bag&rdquo;.
               </p>
               <button
                 type="button"
@@ -218,9 +206,7 @@ export function WhatsAppBagDrawer({
                           aria-label={`Remove ${item.product.name}`}
                           className="text-light-on-surface-variant hover:text-error p-1 cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                            delete
-                          </span>
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
 
@@ -396,11 +382,9 @@ export function WhatsAppBagDrawer({
             <button
               type="button"
               onClick={handlePlaceOrder}
-              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-whatsapp text-on-whatsapp border border-gold rounded-sm px-4 py-2.5 font-label text-label-md hover:opacity-95 cursor-pointer"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-4 py-2.5 font-label text-label-md shadow-xs transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                chat
-              </span>
+              <WhatsAppIcon className="w-4.5 h-4.5 text-whatsapp-bright shrink-0" />
               <span>Send Order on WhatsApp ({formatINR(subtotal)})</span>
             </button>
           </div>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { ShoppingBag, X } from 'lucide-react';
 import { ProductItem, WHATSAPP_NUMBER, formatINR } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ProductModalProps {
   product: ProductItem | null;
@@ -47,16 +49,15 @@ export function ProductModal({ product, onClose, onAddToBag }: ProductModalProps
               src={product.image}
               alt={product.alt}
               className="w-full h-full object-cover object-top"
+              priority
             />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="sm:hidden absolute top-3 right-3 w-10 h-10 rounded-full bg-light-surface-container-lowest/90 border border-gold flex items-center justify-center text-light-primary"
+              className="sm:hidden absolute top-3 right-3 w-10 h-10 rounded-full bg-light-surface-container-lowest/90 border border-gold flex items-center justify-center text-light-primary cursor-pointer"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                close
-              </span>
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -81,9 +82,7 @@ export function ProductModal({ product, onClose, onAddToBag }: ProductModalProps
                   aria-label="Close product details"
                   className="hidden sm:flex min-w-[36px] min-h-[36px] rounded-sm border border-gold items-center justify-center text-light-primary hover:bg-light-surface-container cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    close
-                  </span>
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -154,11 +153,9 @@ export function ProductModal({ product, onClose, onAddToBag }: ProductModalProps
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-whatsapp text-on-whatsapp border border-gold rounded-sm px-4 py-2.5 font-label text-label-md hover:opacity-95"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#1EA851]/80 rounded-sm px-4 py-2.5 font-label text-label-md shadow-xs transition-colors"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  chat
-                </span>
+                <WhatsAppIcon className="w-4.5 h-4.5 text-whatsapp-bright shrink-0" />
                 <span>Order on WhatsApp</span>
               </a>
               <button
@@ -169,9 +166,7 @@ export function ProductModal({ product, onClose, onAddToBag }: ProductModalProps
                 }}
                 className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-primary border border-gold rounded-sm px-4 py-2 font-label text-label-sm hover:bg-light-surface-container cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  shopping_bag
-                </span>
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
                 <span>Add to Order Bag</span>
               </button>
               <p className="font-body text-body-sm text-light-on-surface-variant text-center">
